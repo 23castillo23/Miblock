@@ -498,6 +498,71 @@ export const datos_windows = [
         ],
         pasos: []
     },
+    {
+    categoria: "windows",
+    titulo: "Activar y Usar Espacio aislado de Windows (Windows Sandbox)",
+    imagen: "img/windows/sandBox.jpg",
+    comando: "OptionalFeatures",
+    descripcion: "Habilita un entorno de escritorio temporal y aislado en Windows para probar archivos o programas sin ensuciar tu sistema principal.",
+    contenidoTutorialHtml: `
+        <h3 class="borde-primary">🧪 Fase 1: Requisitos y Activación</h3>
+        <div class="tutorial-pasos">
+            <p><strong>1. Verificar Versión y Requisitos:</strong> Presiona <kbd>Win</kbd> + <kbd>R</kbd> y ejecuta <code>winver</code> para confirmar que usas una edición compatible (<strong>Pro</strong>, <strong>Enterprise</strong> o <strong>Education</strong>, sin disponibilidad en edición Home). Requiere arquitectura de 64 bits (o ARM64 en versiones compatibles de Windows 11), virtualización activa en BIOS/UEFI, al menos 4 GB de RAM (8 GB recomendados) y al menos 1 GB de espacio libre en disco.</p>
+
+            <p><strong>2. Habilitar Espacio aislado de Windows:</strong> Presiona <kbd>Win</kbd> + <kbd>R</kbd> y ejecuta el comando:</p>
+            <div class="contenedor-comando">
+                <code>OptionalFeatures</code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
+            </div>
+            <p>Busca y marca <strong>Espacio aislado de Windows</strong> (<em>Windows Sandbox</em>), haz clic en <kbd>Aceptar</kbd> y reinicia tu equipo cuando termine.</p>
+
+            <p><strong>3. Alternativa en Ajustes (Windows 11):</strong> También puedes activarlo desde <strong>Configuración &gt; Sistema &gt; Avanzado &gt; Espacios de trabajo virtuales</strong> y reiniciar.</p>
+        </div>
+
+        <div class="separador-grad"></div>
+
+        <h3 class="borde-secondary">⚙️ Fase 2: Uso Diario y Pruebas Seguras</h3>
+        <p>1. Abre el menú de inicio, escribe <strong>Windows Sandbox</strong> (o <em>Espacio aislado de Windows</em>) y ejecútalo.</p>
+
+        <div class="nota-info">
+            <p class="m-0"><strong>⚠️ RECORDATORIO CLAVE:</strong> Cada vez que abres Windows Sandbox inicia un entorno limpio, y al cerrarlo se descarta todo lo que instalaste o guardaste dentro de esa sesión.</p>
+        </div>
+
+        <p>2. Sigue estos pasos para probar un archivo o instalador de forma aislada:</p>
+
+        <div class="tutorial-pasos">
+            <ul class="lista-limpia">
+                <li class="mb-15"><strong>1. Copiar al entorno aislado:</strong> Copia un archivo o instalador desde tu Windows principal y pégalo dentro de la ventana de Sandbox (el portapapeles compartido viene activo por defecto).</li>
+
+                <li class="mb-15"><strong>2. Ejecutar y probar:</strong> Abre el programa o instalador dentro de Sandbox y revisa su comportamiento sin afectar tu sistema principal.</li>
+
+                <li class="mb-15"><strong>3. Compartir carpetas o personalizar (opcional):</strong> Si necesitas compartir una carpeta específica o ajustar red, vGPU o memoria, puedes crear un archivo <code>.wsb</code> en formato XML y abrirlo con doble clic.</li>
+
+                <li class="mb-15"><strong>4. Cerrar al terminar:</strong> Cierra la ventana de Windows Sandbox para eliminar por completo los cambios de esa sesión.</li>
+            </ul>
+        </div>
+
+        <div class="separador-grad"></div>
+
+        <h3 class="borde-primary">🚀 Fase 3: Consejos y Límites a Tener en Cuenta</h3>
+        <div class="tutorial-pasos warning">
+            <ol>
+                <li><strong>Red activa por defecto:</strong> Sandbox tiene conexión a red habilitada de fábrica; si vas a probar un archivo dudoso y no quieres acceso a red, usa un archivo <code>.wsb</code> con <code>&lt;Networking&gt;Disable&lt;/Networking&gt;</code>.</li>
+                <li><strong>No sustituye una máquina física o laboratorio dedicado:</strong> Es ideal para pruebas rápidas y aisladas, pero no equivale a un equipo independiente para análisis de alto riesgo.</li>
+                <li><strong>Carpetas compartidas con precaución:</strong> Si compartes una carpeta de tu equipo hacia Sandbox, recuerda que un programa dentro del entorno aislado podría modificarla o leerla si no la configuras en modo de solo lectura.</li>
+            </ol>
+        </div>
+
+        <div class="nota-primary">
+            <p class="m-0"><i class="fas fa-microchip"></i> <strong>Tip técnico:</strong> Si no aparece la casilla o falla al iniciar, revisa que la virtualización esté habilitada en BIOS/UEFI y que el sistema cuente con al menos 4 GB de RAM libres para el entorno.</p>
+        </div>
+    `,
+    links: [
+        { texto: "Documentación oficial: Windows Sandbox", url: "https://learn.microsoft.com/es-es/windows/security/application-security/application-isolation/windows-sandbox/" },
+        { texto: "Configuración avanzada con archivos .wsb", url: "https://learn.microsoft.com/es-es/windows/security/application-security/application-isolation/windows-sandbox/windows-sandbox-configure-using-wsb-file" }
+    ],
+    pasos: []
+},
 {
         categoria: "windows",
         titulo: "Instalar y Configurar VirtualBox (2026)",

@@ -27,7 +27,7 @@
 // IMPORTANTE: Cambia este número cada vez que actualices tu portal.
 // Ejemplo: si añades una tarjeta nueva, cambia v1 → v2.
 // El Service Worker detectará el cambio y actualizará los archivos.
-const VERSION_CACHE = 'miblock-v1';
+const VERSION_CACHE = 'miblock-v2';
 
 // ── ARCHIVOS ESENCIALES ──────────────────────────────────────
 // Estos se guardan la primera vez que el Service Worker se instala.

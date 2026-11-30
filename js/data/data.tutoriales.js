@@ -177,55 +177,58 @@ export const datos_tutoriales = [
         categoria: "tutoriales",
         titulo: "Comprobar la licencia de Windows",
         imagen: "img/tutoriales/clave.jpg",
-        comando: "slmgr / regedit / wmic",
-        descripcion: "Manual integral para auditar el estado de activación, identificar el tipo de licencia (OEM/Retail) y recuperar la clave original del sistema.",
+        comando: "Get-CimInstance / OA3xOriginalProductKey",
+        descripcion: "Consulta la clave original grabada en el firmware UEFI/BIOS, identifica la edición activa y el tipo de canal de licencia de Windows mediante PowerShell.",
         contenidoTutorialHtml: `
-            <h3>🔑 Activación y Licenciamiento</h3>
-            <p>Administra la legalidad de tu sistema y recupera tus credenciales originales con estos métodos técnicos avanzados.</p>
+            <h3>🔑 Activación y Licenciamiento con PowerShell</h3>
+            <p>Audita la clave grabada en el firmware, la edición activa y el canal de tu licencia de Windows indicando exactamente dónde ejecutar cada comando.</p>
             
             <div class="tutorial-pasos">
                 
-                <details class="acordeon-tutorial">
+                <details class="acordeon-tutorial" open>
                     <summary class="acordeon-header">
-                        <i class="fas fa-user-shield"></i> FASE 1: VERIFICAR ESTADO Y TIPO
+                        <i class="fas fa-key"></i> 1. CLAVE ORIGINAL EN BIOS / FIRMWARE UEFI
                     </summary>
                     <div class="tutorial-pasos warning">
-                        <p><strong>Verificar expiración:</strong> Confirma si la activación es permanente.</p>
+                        <p><strong>Cómo usarlo:</strong> Presiona <kbd>Win</kbd> + <kbd>R</kbd> para abrir <strong>Ejecutar</strong>, pega este comando y presiona <strong>Enter</strong> (o ejecútalo en consola).</p>
                         <div class="contenedor-comando">
-                            <code>slmgr /xpr</code>
+                            <code>powershell "(Get-WmiObject -query 'select * from SoftwareLicensingService').OA3xOriginalProductKey"</code>
                             <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
                         </div>
-
-                        <p><strong>Identificar tipo de canal:</strong> Determina si es <strong>Retail</strong>, <strong>OEM</strong> o <strong>Volume</strong>.</p>
-                        <div class="contenedor-comando">
-                            <code>slmgr /dli</code>
-                            <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
-                        </div>
+                        <p><em>Verificación:</em> Se muestra la clave de producto grabada en el firmware del equipo (si el equipo no incluye clave embebida, aparecerá vacío).</p>
                     </div>
                 </details>
 
-                <details class="acordeon-tutorial" class="mt-10">
+                <details class="acordeon-tutorial mt-10">
                     <summary class="acordeon-header">
-                        <i class="fas fa-key"></i> FASE 2: RECUPERAR CLAVE ORIGINAL
+                        <i class="fas fa-user-shield"></i> 2. EDICIÓN ACTIVA Y TIPO DE CANAL DE LICENCIA
                     </summary>
                     <div class="tutorial-pasos warning">
-                        <p><strong>Opción A: Comando rápido (CMD):</strong> Extrae la clave grabada en el firmware (BIOS).</p>
+                        <p><strong>Cómo usarlo:</strong> Abre <strong>PowerShell</strong> (clic derecho en el botón Inicio &gt; <strong>Terminal</strong> o <strong>Windows PowerShell</strong>), pega el comando y presiona <strong>Enter</strong>.</p>
                         <div class="contenedor-comando">
-                            <code>wmic path softwarelicensingservice get OA3xOriginalProductKey</code>
+                            <code>Get-CimInstance SoftwareLicensingProduct | Where-Object {$_.LicenseStatus -eq 1} | Select-Object Name, Description</code>
                             <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
                         </div>
-
-                        <p class="mt-15"><strong>Opción B: Editor del Registro <kbd>Win</kbd> + <kbd>R</kbd> (regedit):</strong></p>
-                        <p>Busca el valor <strong>BackupProductKeyDefault</strong> en la siguiente ruta:</p>
-                        <div class="contenedor-comando">
-                            <code>HKEY_LOCAL_MACHINE\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\SoftwareProtectionPlatform</code>
-                            <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
-                        </div>
+                        <p><em>Verificación:</em> Devuelve <strong>Name</strong> (la edición de Windows licenciada) y <strong>Description</strong> (el tipo de canal, como OEM, Retail o Volume).</p>
                     </div>
                 </details>
 
-                <div class="nota-info">
-                    <p class="m-0"><i class="fas fa-info-circle"></i> <strong>Tip técnico:</strong> También puedes ejecutar estos comandos directamente en la ventana <kbd>Win</kbd> + <kbd>R</kbd> anteponiendo la palabra <code>cmd /k</code> si deseas que la ventana no se cierre.</p>
+                <details class="acordeon-tutorial mt-10">
+                    <summary class="acordeon-header">
+                        <i class="fas fa-desktop"></i> 3. SABER QUÉ TIPO DE WINDOWS ES (DESCRIPCIÓN DE CLAVE ORIGINAL)
+                    </summary>
+                    <div class="tutorial-pasos warning">
+                        <p><strong>Cómo usarlo:</strong> Abre <strong>PowerShell</strong>, pega el comando y presiona <strong>Enter</strong>.</p>
+                        <div class="contenedor-comando">
+                            <code>(Get-CimInstance -ClassName SoftwareLicensingService).OA3xOriginalProductKeyDescription</code>
+                            <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
+                        </div>
+                        <p><em>Verificación:</em> Muestra la descripción asociada a la clave original del equipo (por ejemplo, la edición de Windows a la que corresponde).</p>
+                    </div>
+                </details>
+
+                <div class="nota-info mt-15">
+                    <p class="m-0"><i class="fas fa-info-circle"></i> <strong>Tip de ejecución:</strong> Los comandos 2 y 3 están pensados para ejecutarse dentro de <strong>PowerShell</strong>; el comando 1 ya incluye <code>powershell "..."</code> para lanzarlo directo desde <kbd>Win</kbd> + <kbd>R</kbd>.</p>
                 </div>
             </div>
         `,
@@ -590,6 +593,90 @@ export const datos_tutoriales = [
                 <div class="tech-note note-info">
                     <i class="fas fa-shield-alt"></i>
                     <p><strong>Nota de Seguridad:</strong> Nunca compartas códigos o PINs con desconocidos. Estos accesos dan control total sobre tus archivos.</p>
+                </div>
+            </div>
+        `,
+        links: [],
+        pasos: []
+    },
+{
+        categoria: "tutoriales",
+        titulo: "Red aislada con internet en Hyper-V",
+        imagen: "img/tutoriales/hyperv-red.jpg",
+        comando: "ncpa.cpl / Red_Independiente_VM / ICS",
+        descripcion: "Configura un conmutador interno en Hyper-V y comparte internet mediante ICS desde el adaptador Wi-Fi del equipo anfitrión para aislar una máquina virtual de otros dispositivos.",
+        contenidoTutorialHtml: `
+            <h3>🛡️ Red Independiente y Aislada en Hyper-V</h3>
+            <p>Conecta tu máquina virtual a internet mediante una subred virtual privada sin exponer tu red local ni otros equipos. Realiza los pasos de red en tu <strong>PC anfitrión (VIKTHOR23)</strong>, no dentro de la máquina virtual.</p>
+            <p><strong>¿Por qué alternar entre "No conectado" e "Interno + ICS"?</strong> Empezar en <strong>No conectado</strong> protege la instalación inicial del sistema. Activar <strong>Interno + ICS</strong> te da internet en una subred separada de otros equipos para descargar archivos o probar navegación. Volver a <strong>No conectado</strong> justo antes de ejecutar un instalador sospechoso evita que el malware descargue cargas extra o envíe datos hacia afuera.</p>
+
+            <div class="tutorial-pasos">
+
+                <details class="acordeon-tutorial" open>
+                    <summary class="acordeon-header">
+                        <i class="fas fa-network-wired"></i> FASE 1: CREAR CONMUTADOR INTERNO
+                    </summary>
+                    <div class="tutorial-pasos">
+                        <p><strong>1. Abrir conmutadores virtuales:</strong> En el <strong>Administrador de Hyper-V</strong>, selecciona <strong>VIKTHOR23</strong> a la izquierda y haz clic en <strong>Administrador de conmutadores virtuales...</strong> a la derecha.</p>
+                        <p><em>Verificación:</em> Se abre la ventana <em>Administrador de conmutadores virtuales para VIKTHOR23</em>.</p>
+
+                        <p class="mt-15"><strong>2. Crear switch Interno:</strong> Elige <strong>Interno</strong>, haz clic en <strong>Crear conmutador virtual</strong>, escribe el nombre:</p>
+                        <div class="contenedor-comando">
+                            <code>Red_Independiente_VM</code>
+                            <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
+                        </div>
+                        <p>Haz clic en <strong>Aceptar</strong>.</p>
+                        <p><em>Verificación:</em> El conmutador aparece como <strong>Interno</strong> y en <em>Conexiones de red</em> se crea <strong>vEthernet (Red_Independiente_VM)</strong>.</p>
+                    </div>
+                </details>
+
+                <details class="acordeon-tutorial mt-10">
+                    <summary class="acordeon-header">
+                        <i class="fas fa-share-alt"></i> FASE 2: COMPARTIR INTERNET DESDE EL ANFITRIÓN (ICS)
+                    </summary>
+                    <div class="tutorial-pasos warning">
+                        <p><strong>1. Abrir Conexiones de red en VIKTHOR23:</strong> En el escritorio de tu PC principal (fuera de la ventana de la VM), abre Ejecutar con <kbd>Win</kbd> + <kbd>R</kbd>, copia y pega este comando y pulsa <strong>Enter</strong>:</p>
+                        <div class="contenedor-comando">
+                            <code>ncpa.cpl</code>
+                            <button class="btn-copiar-interno" onclick="copiarComando(this)"><i class="fas fa-copy"></i> Copiar</button>
+                        </div>
+                        <p><em>Verificación:</em> Se abre <em>Conexiones de red</em> con tus adaptadores físicos (<strong>Wi-Fi</strong> / <strong>Ethernet</strong>) y los virtuales (<strong>vEthernet</strong>).</p>
+
+                        <p class="mt-15"><strong>2. Elegir el adaptador con internet:</strong> Haz clic derecho sobre tu conexión activa con internet (por ejemplo, <strong>Wi-Fi</strong> <code>INFINITUM7AB0_5</code>; <strong>Ethernet</strong> está sin cable) y entra en <strong>Propiedades</strong> &gt; pestaña <strong>Uso compartido</strong>.</p>
+                        <p><em>Verificación:</em> La ventana se titula <em>Propiedades de Wi-Fi</em> y muestra las dos casillas de uso compartido.</p>
+
+                        <p class="mt-15"><strong>3. Compartir hacia el switch interno (y bloquear control remoto):</strong></p>
+                        <ul>
+                            <li><strong>Marca la primera casilla:</strong> <em>Permitir que los usuarios de otras redes se conecten a través de la conexión a Internet de este equipo</em>.</li>
+                            <li><strong>Selecciona en Conexión de red doméstica:</strong> <code>vEthernet (Red_Independiente_VM)</code>.</li>
+                            <li><strong>Desmarca la segunda casilla:</strong> <em>Permitir que los usuarios de otras redes controlen o deshabiliten la conexión compartida a Internet</em> (evita que la VM altere la red de tu PC anfitrión).</li>
+                        </ul>
+                        <p>Haz clic en <strong>Aceptar</strong>.</p>
+                        <p><em>Verificación:</em> <strong>Wi-Fi</strong> muestra el estado de red compartida y solo queda activa la primera casilla en <em>Uso compartido</em>.</p>
+                    </div>
+                </details>
+
+                <details class="acordeon-tutorial mt-10">
+                    <summary class="acordeon-header">
+                        <i class="fas fa-shield-alt"></i> FASE 3: ASIGNAR RED, AISLAR, ENCENDER Y HABILITAR INTERNET
+                    </summary>
+                    <div class="tutorial-pasos">
+                        <p><strong>1. Asignar switch a Win11k:</strong> En Hyper-V, abre <strong>Configuración...</strong> de <strong>Win11k</strong> &gt; <strong>Adaptador de red</strong>, cambia <em>Conexión</em> a <strong>Red_Independiente_VM</strong> y pulsa <strong>Aplicar</strong> y <strong>Aceptar</strong>.</p>
+                        <p><em>Verificación:</em> El apartado <em>Adaptador de red</em> en la configuración de <strong>Win11k</strong> muestra <strong>Red_Independiente_VM</strong>.</p>
+
+                        <p class="mt-15"><strong>2. Limitar intercambio y crear Punto de control:</strong> En <strong>Configuración...</strong> &gt; <strong>Servicios de integración</strong>, desmarca <strong>Intercambio de datos</strong> (y mantén desmarcado <strong>Servicios invitados</strong>). Antes de probar apps riesgosas (con la VM apagada para mayor limpieza), haz clic derecho en <strong>Win11k</strong> &gt; <strong>Punto de control</strong>.</p>
+                        <p><em>Verificación:</em> Queda creado el punto de control y se corta el intercambio directo de datos.</p>
+
+                        <p class="mt-15"><strong>3. Encender la VM y habilitar el adaptador interno:</strong> Selecciona <strong>Win11k</strong>, haz clic en <strong>Iniciar</strong> y luego en <strong>Conectar</strong>. Dentro de <strong>Win11k</strong>, abre <em>Conexiones de red</em>; si el adaptador <strong>Ethernet</strong> aparece <em>Deshabilitado</em>, haz clic derecho sobre él y elige <strong>Habilitar</strong>.</p>
+                        <p><em>Verificación:</em> El adaptador <strong>Ethernet</strong> dentro de <strong>Win11k</strong> queda habilitado, obtiene IP y el navegador carga internet sin aparecer en tu red local junto a otros dispositivos.</p>
+
+                        <p class="mt-15"><strong>4. Corte rápido antes de ejecutar un instalador dudoso:</strong> Una vez descargado lo que necesites, si vas a abrir un archivo de origen riesgoso sin salida a internet, cambia el adaptador de red de <strong>Win11k</strong> a <strong>No conectado</strong> (o deshabilita <strong>Ethernet</strong> dentro de la VM) y vuelve a activar <strong>Red_Independiente_VM</strong> cuando termines la prueba.</p>
+                        <p><em>Verificación:</em> La máquina virtual pierde salida a internet durante la prueba y la recupera al volver a <strong>Red_Independiente_VM</strong>.</p>
+                    </div>
+                </details>
+
+                <div class="nota-info mt-15">
+                    <p class="m-0"><i class="fas fa-info-circle"></i> <strong>Modos de red en Hyper-V:</strong> <strong>No conectado</strong> = sin red (ideal al instalar el SO o ejecutar instaladores dudosos); <strong>Interno + ICS</strong> = internet por subred virtual separada de otros equipos (para descargas y pruebas con red); <strong>Externo</strong> = mismo segmento que tu red local (no recomendado para software riesgoso).</p>
                 </div>
             </div>
         `,

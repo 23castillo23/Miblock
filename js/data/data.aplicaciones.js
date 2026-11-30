@@ -395,5 +395,129 @@ export const datos_aplicaciones = [
         ],
         pasos: []
 },
+{
+    categoria: "aplicaciones",
+    titulo: "Everything",
+    imagen: "img/aplicaciones/everything.jpg",
+    comando: "https://www.voidtools.com/downloads/",
+    descripcion: "Encuentra cualquier archivo o carpeta en tu PC al instante por su nombre, mucho más rápido que la búsqueda normal de Windows.",
+    contenidoTutorialHtml: `
+        <h3>⚡ Busca archivos en milisegundos</h3>
+        <p>En lugar de esperar a que Windows revise carpeta por carpeta, <strong>Everything</strong> crea un índice ligero de nombres de archivos y carpetas en segundos. Escribes unas letras y los resultados aparecen mientras tecleas.</p>
+
+        <div class="tutorial-pasos">
+            <h4>Paso 1: Descarga el programa</h4>
+            <p>Entra al sitio oficial de voidtools y descarga el instalador para tu equipo:</p>
+            <div class="contenedor-comando">
+                <code>
+                    <a href="https://www.voidtools.com/downloads/" target="_blank" class="link-comando">https://www.voidtools.com/downloads/</a>
+                </code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar Link
+                </button>
+            </div>
+
+            <h4>Paso 2: Instálalo</h4>
+            <p>Ejecuta el instalador descargado y sigue los pasos en pantalla (puedes dejar las opciones predeterminadas).</p>
+
+            <h4>Paso 3: Úsalo para ubicar archivos rápido</h4>
+            <ul>
+                <li><strong>Búsqueda instantánea:</strong> Abre Everything y escribe el nombre o parte del nombre del archivo que buscas.</li>
+                <li><strong>Filtros útiles:</strong> Filtra fácilmente por tipo de archivo (documentos, imágenes, videos o ejecutables) cuando tienes miles de archivos.</li>
+            </ul>
+
+            <div style="background: rgba(99, 102, 241, 0.05); border: 1px solid var(--primary); padding: 15px; margin: 10px 0; border-radius: 8px;">
+                <p class="mb-0"><strong>💡 Consejo:</strong> Ideal si guardas instaladores, documentos o proyectos en varias carpetas y nunca recuerdas dónde quedaron.</p>
+            </div>
+        </div>
+    `,
+    links: [
+        { texto: "Sitio oficial (voidtools)", url: "https://www.voidtools.com/downloads/" }
+    ],
+    pasos: []
+},
+{
+    categoria: "aplicaciones",
+    titulo: "7-Zip",
+    imagen: "img/aplicaciones/7zip.jpg",
+    comando: "https://www.7-zip.org/",
+    descripcion: "Comprime y descomprime archivos (ZIP, RAR, 7Z, ISO y más) de forma gratuita y ligera en Windows.",
+    contenidoTutorialHtml: `
+        <h3>📦 Comprime y extrae archivos sin complicaciones</h3>
+        <p><strong>7-Zip</strong> es una herramienta gratuita y de código abierto para comprimir carpetas pesadas o abrir archivos comprimidos que descargas de internet, integrándose directamente en el menú clic derecho de Windows.</p>
+
+        <div class="tutorial-pasos">
+            <h4>Paso 1: Descarga el instalador de 64 bits</h4>
+            <p>Visita la página oficial de 7-Zip y descarga la versión <strong>7z2606-x64</strong> para Windows de 64 bits:</p>
+            <div class="contenedor-comando">
+                <code>
+                    <a href="https://www.7-zip.org/" target="_blank" class="link-comando">https://www.7-zip.org/</a>
+                </code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar Link
+                </button>
+            </div>
+
+            <h4>Paso 2: Instálalo</h4>
+            <p>Abre el archivo <code>7z2606-x64.exe</code> y confirma la instalación en pantalla; toma solo unos segundos.</p>
+
+            <h4>Paso 3: Comprime o extrae desde el menú contextual</h4>
+            <ul>
+                <li><strong>Extraer aquí:</strong> Haz clic derecho sobre un archivo comprimido y elige extraer para obtener su contenido.</li>
+                <li><strong>Añadir al archivo:</strong> Selecciona uno o más archivos, haz clic derecho y empaquétalos en formato <code>.7z</code> o <code>.zip</code>.</li>
+            </ul>
+
+            <div style="background: rgba(99, 102, 241, 0.05); border: 1px solid var(--primary); padding: 15px; margin: 10px 0; border-radius: 8px;">
+                <p class="mb-0"><strong>💡 Consejo:</strong> El formato <code>.7z</code> suele ofrecer una compresión muy alta para respaldos o envíos de archivos grandes.</p>
+            </div>
+        </div>
+    `,
+    links: [
+        { texto: "Sitio oficial (7-Zip)", url: "https://www.7-zip.org/" }
+    ],
+    pasos: []
+},
+{
+    categoria: "aplicaciones",
+    titulo: "QuickLook",
+    imagen: "img/aplicaciones/quickLook.jpg",
+    comando: "https://apps.microsoft.com/detail/9nv4bs3l1h4s",
+    descripcion: "Previsualiza imágenes, PDFs, documentos y más en Windows con solo presionar la barra espaciadora, sin abrir programas pesados.",
+    contenidoTutorialHtml: `
+        <h3>👀 Vista previa instantánea con la barra espaciadora</h3>
+        <p>Inspirado en la vista rápida de macOS, <strong>QuickLook</strong> te permite revisar qué hay dentro de un archivo con solo seleccionarlo y pulsar <strong>Espacio</strong>, ahorrándote abrir editores o visores completos cada vez.</p>
+
+        <div class="tutorial-pasos">
+            <h4>Paso 1: Descárgalo desde Microsoft Store</h4>
+            <p>Abre la ficha oficial de QuickLook en Microsoft Store o búscalo directamente en la tienda de Windows:</p>
+            <div class="contenedor-comando">
+                <code>
+                    <a href="https://apps.microsoft.com/detail/9nv4bs3l1h4s" target="_blank" class="link-comando">https://apps.microsoft.com/detail/9nv4bs3l1h4s</a>
+                </code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar Link
+                </button>
+            </div>
+
+            <h4>Paso 2: Instálalo desde la tienda</h4>
+            <p>Haz clic en <strong>Obtener</strong> / <strong>Instalar</strong> dentro de Microsoft Store y espera a que termine de configurarse.</p>
+
+            <h4>Paso 3: Previsualiza archivos al instante</h4>
+            <ul>
+                <li><strong>Ver rápido:</strong> En el Explorador de archivos, selecciona una imagen, PDF o documento y presiona la <strong>barra espaciadora</strong>.</li>
+                <li><strong>Cerrar vista:</strong> Vuelve a pulsar <strong>Espacio</strong> o <code>Esc</code> para cerrar la ventana de vista previa.</li>
+            </ul>
+
+            <div style="background: rgba(99, 102, 241, 0.05); border: 1px solid var(--primary); padding: 15px; margin: 10px 0; border-radius: 8px;">
+                <p class="mb-0"><strong>💡 Consejo:</strong> Es súper práctico cuando revisas decenas de fotos o facturas en una carpeta y solo quieres identificar cuál necesitas.</p>
+            </div>
+        </div>
+    `,
+    links: [
+        { texto: "Microsoft Store (QuickLook)", url: "https://apps.microsoft.com/detail/9nv4bs3l1h4s" }
+    ],
+    pasos: []
+}
+
     // CATEGORIA APLICACIONES ONLINEA
 ];

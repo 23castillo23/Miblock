@@ -1168,5 +1168,289 @@ export const datos_linux = [
         ],
         pasos: []
     },
-    
+    {
+    categoria: "linux",
+    titulo: "ONLYOFFICE Desktop Editors en Linux (Instalación y Uso)",
+    imagen: "img/linux/onlyoffice.jpg",
+    comando: "desktopeditors",
+    descripcion: "Instala y ejecuta ONLYOFFICE Desktop Editors en Linux (DEB, Flatpak, Snap o AppImage) para trabajar con DOCX, XLSX, PPTX y PDF sin conexión.",
+    contenidoTutorialHtml: `
+        <h3>📄 ¿Qué es ONLYOFFICE Desktop Editors?</h3>
+        <p>Es una suite ofimática gratuita y de código abierto para escritorio que permite crear, editar y colaborar en <strong>documentos de texto</strong>, <strong>hojas de cálculo</strong>, <strong>presentaciones</strong>, <strong>formularios</strong> y <strong>archivos PDF</strong> directamente en tu equipo sin depender de internet, con alta compatibilidad con formatos de Microsoft Office y conexión opcional a nubes como Nextcloud, ownCloud o ONLYOFFICE DocSpace.</p>
+
+        <div class="tutorial-pasos">
+            <h4>Paso 1: Descargar o instalar el paquete en Linux</h4>
+            <p>Desde la página oficial de descarga para escritorio puedes obtener el instalador gráfico (como <code>.deb</code> o <code>.rpm</code>), o bien instalarlo rápido desde la terminal según tu distribución. En <strong>Ubuntu, Debian o Linux Mint</strong> (instalando un archivo <code>.deb</code> descargado), ejecuta:</p>
+            <div class="contenedor-comando">
+                <code>sudo apt install ./onlyoffice-desktopeditors_amd64.deb</code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+            </div>
+            <p>Si prefieres <strong>Flatpak</strong> (muy común en Fedora, Mint o distribuciones universales), usa:</p>
+            <div class="contenedor-comando">
+                <code>flatpak install flathub org.onlyoffice.desktopeditors</code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+            </div>
+
+            <h4>Paso 2: Abrir la suite desde la terminal o el menú</h4>
+            <p>Una vez instalado, puedes lanzarlo desde el menú de aplicaciones (en la sección <em>Oficina</em>) o directamente desde la terminal con:</p>
+            <div class="contenedor-comando">
+                <code>desktopeditors</code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+            </div>
+
+            <h4>Paso 3: Verificar que quedó instalado y disponible</h4>
+            <p>Para comprobar que el ejecutable responde o ver su ruta en el sistema, ejecuta:</p>
+            <div class="contenedor-comando">
+                <code>which desktopeditors</code>
+                <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                    <i class="fas fa-copy"></i> Copiar
+                </button>
+            </div>
+            <p class="mt-15"><i>Nota: si lo instalaste vía Flatpak, para abrirlo desde consola puedes usar <code>flatpak run org.onlyoffice.desktopeditors</code>.</i></p>
+
+            <div class="separador-grad"></div>
+
+            <details class="acordeon-tutorial">
+                <summary class="acordeon-header">
+                    <i class="fas fa-box-open"></i> 1. MÉTODOS DE INSTALACIÓN EN LINUX — CLIC PARA VER LOS 4
+                </summary>
+                <div class="tutorial-pasos warning">
+
+                    <h4 class="color-info">Paquete Nativo (.DEB / .RPM)</h4>
+                    <p><strong>Qué hace:</strong> Instala la aplicación directamente en el gestor de paquetes del sistema (<code>apt</code>, <code>dnf</code> o <code>yum</code>).</p>
+                    <p><strong>Ventajas:</strong> Integración limpia con el sistema, asociación de archivos y actualizaciones sencillas si añades el repositorio oficial.</p>
+                    <p><strong>Desventajas:</strong> Varía según la familia de distribución (Debian/Ubuntu vs. Fedora/RHEL) y requiere arquitectura compatible (64 bits; ARM64 en versiones recientes).</p>
+
+                    <div class="separador-grad separador-secondary"></div>
+
+                    <h4 class="color-exito">Flatpak</h4>
+                    <p><strong>Qué hace:</strong> Ejecuta ONLYOFFICE en un entorno sandboxed con sus dependencias empaquetadas desde Flathub.</p>
+                    <p><strong>Ventajas:</strong> Funciona en casi cualquier distribución moderna sin tocar librerías base del sistema.</p>
+                    <p><strong>Desventajas:</strong> Ocupa más espacio en disco por las runtimes y puede requerir permisos extra para acceder a ciertas carpetas externas.</p>
+
+                    <div class="separador-grad separador-secondary"></div>
+
+                    <h4 class="color-amarillo">Snap</h4>
+                    <p><strong>Qué hace:</strong> Instala el paquete oficial mediante <code>snapd</code> con actualizaciones automáticas en segundo plano.</p>
+                    <p><strong>Ventajas:</strong> Muy directo en Ubuntu y distros con Snap habilitado (<code>sudo snap install onlyoffice-desktopeditors</code>).</p>
+                    <p><strong>Desventajas:</strong> El primer arranque puede ser algo más lento que un paquete nativo y no viene activo por defecto en todas las distros.</p>
+
+                    <div class="separador-grad separador-secondary"></div>
+
+                    <h4 class="color-morado">AppImage</h4>
+                    <p><strong>Qué hace:</strong> Distribuye toda la aplicación en un único archivo ejecutable portable.</p>
+                    <p><strong>Ventajas:</strong> No requiere instalación tradicional; solo das permiso de ejecución (<code>chmod +x</code>) y lo abres.</p>
+                    <p><strong>Desventajas:</strong> Las actualizaciones manuales dependen de descargar una nueva imagen y no se integra igual que un gestor de paquetes.</p>
+                </div>
+            </details>
+
+            <details class="acordeon-tutorial">
+                <summary class="acordeon-header">
+                    <i class="fas fa-file-alt"></i> 2. FUNCIONES CLAVE Y COMPATIBILIDAD
+                </summary>
+                <div class="tutorial-pasos warning">
+
+                    <h4 class="color-exito">Documentos, Hojas, Presentaciones y PDF</h4>
+                    <p><strong>Qué hace:</strong> Centraliza la edición de archivos de oficina, formularios y PDFs en una sola ventana con pestañas.</p>
+                    <p><strong>Ventajas:</strong> Excelente fidelidad visual con formatos <code>.docx</code>, <code>.xlsx</code> y <code>.pptx</code>, ideal al intercambiar archivos con usuarios de Microsoft Office.</p>
+                    <p><strong>Desventajas:</strong> Algunas macros o funciones muy específicas de otras suites pueden requerir revisión puntual.</p>
+
+                    <div class="separador-grad separador-secondary"></div>
+
+                    <h4 class="color-info">Trabajo Local y Conexión a la Nube</h4>
+                    <p><strong>Qué hace:</strong> Permite editar archivos guardados en tu disco duro sin conexión o vincular cuentas en la nube para colaborar.</p>
+                    <p><strong>Ventajas:</strong> Flexibilidad para trabajar offline y conectar plataformas como Nextcloud, ownCloud o ONLYOFFICE cuando lo necesites.</p>
+                    <p><strong>Desventajas:</strong> La colaboración en tiempo real requiere conectarse a un servidor o servicio compatible.</p>
+                </div>
+            </details>
+        </div>
+    `,
+    links: [
+        { texto: "Página oficial de descarga de ONLYOFFICE Desktop", url: "https://www.onlyoffice.com/es/download-desktop?from=home-use" },
+        { texto: "Centro de ayuda: Instalación en Linux", url: "https://helpcenter.onlyoffice.com/es/desktop/installation/linux-version/desktop-install-ubuntu" }
+    ],
+    pasos: []
+},
+  {
+        categoria: "linux",
+        titulo: "Personalización de Escritorio en Linux (Extensiones GNOME, Mint y Apps)",
+        imagen: "img/linux/personalizacion.jpg",
+        comando: "gnome-extensions list",
+        descripcion: "Catálogo completo de extensiones de GNOME Shell, ajustes de Linux Mint (Cinnamon) y aplicaciones base para personalizar la interfaz y flujo de trabajo en Linux.",
+        contenidoTutorialHtml: `
+            <h3>🎨 Personalización Completa de Linux (GNOME, Cinnamon y Apps)</h3>
+            <p>Referencia integral con todas las extensiones, sub-configuraciones, ajustes de Linux Mint y aplicaciones esenciales para transformar el escritorio.</p>
+
+            <div class="tutorial-pasos">
+                <h4>Paso 1: Instalar el Gestor de Extensiones (GNOME)</h4>
+                <p>Instala el administrador gráfico para buscar, instalar y configurar todas las extensiones sin depender del navegador:</p>
+                <div class="contenedor-comando">
+                    <code>flatpak install flathub com.mattjakeman.ExtensionManager</code>
+                    <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+
+                <h4>Paso 2: Listar extensiones instaladas en consola</h4>
+                <p>Comprueba rápidamente qué extensiones tienes activas en tu sesión actual:</p>
+                <div class="contenedor-comando">
+                    <code>gnome-extensions list</code>
+                    <button class="btn-copiar-interno" onclick="copiarComando(this)">
+                        <i class="fas fa-copy"></i> Copiar
+                    </button>
+                </div>
+
+                <div class="separador-grad"></div>
+
+                <details class="acordeon-tutorial" open>
+                    <summary class="acordeon-header">
+                        <i class="fas fa-th-large"></i> 1. DOCK, PANELES, MENÚS Y VENTANAS (GNOME)
+                    </summary>
+                    <div class="tutorial-pasos warning">
+                        <h4 class="color-info">Dash to Dock (y sus ajustes clave)</h4>
+                        <p><strong>Qué hace:</strong> Convierte el tablero de aplicaciones en un dock personalizable en cualquier borde de la pantalla.</p>
+                        <p><strong>Sub-ajustes importantes:</strong></p>
+                        <ul>
+                            <li><strong>Comportamiento:</strong> Activar <em>Forzar minimizar o mostrar previsualizaciones</em> al hacer clic en los iconos.</li>
+                            <li><strong>Apariencia:</strong> Activar <em>Encoger el tablero</em> (Shrink the dash) para que el dock se ajuste solo al tamaño de los iconos activos.</li>
+                        </ul>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">Dash to Panel</h4>
+                        <p><strong>Qué hace:</strong> Fusiona la barra superior y el dock en un único panel estilo escritorio clásico (alternativa directa a Dash to Dock; no usar ambos a la vez).</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">Dhruva Dock</h4>
+                        <p><strong>Qué hace:</strong> Dock alternativo de terceros enfocado en personalización visual ligera.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-exito">Arc Menu</h4>
+                        <p><strong>Qué hace:</strong> Añade un menú de aplicaciones tradicional, categorizado y con buscador rápido en el panel.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-exito">Tiling Shell</h4>
+                        <p><strong>Qué hace:</strong> Permite organizar y acoplar ventanas en cuadrículas o mosaicos avanzados al arrastrarlas.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-amarillo">Coverflow Alt-Tab</h4>
+                        <p><strong>Qué hace:</strong> Reemplaza el selector estándar <kbd>Alt</kbd> + <kbd>Tab</kbd> por una vista fluida en 3D con previsualización real de cada ventana abierta.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-morado">App Hider</h4>
+                        <p><strong>Qué hace:</strong> Permite ocultar iconos de aplicaciones que no deseas ver en la cuadrícula del lanzador.</p>
+                    </div>
+                </details>
+
+                <details class="acordeon-tutorial">
+                    <summary class="acordeon-header">
+                        <i class="fas fa-sparkles"></i> 2. APARIENCIA, BARRA SUPERIOR Y MONITOREO (GNOME)
+                    </summary>
+                    <div class="tutorial-pasos warning">
+                        <h4 class="color-morado">Blur my Shell</h4>
+                        <p><strong>Qué hace:</strong> Aplica desenfoque (blur) y transparencias modernas al panel superior, el dock, la vista de actividades y las carpetas.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">Top Bar Organizer</h4>
+                        <p><strong>Qué hace:</strong> Permite reordenar libremente (izquierda, centro, derecha) todos los iconos y extensiones de la barra superior.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">System Monitor / Astra Monitor / Vitals</h4>
+                        <p><strong>Qué hace:</strong> Muestran métricas de CPU, RAM, temperatura, disco y velocidad de red en la barra superior. <em>Astra Monitor</em> es la opción más moderna y personalizable frente a <em>Vitals</em> y <em>System Monitor</em>.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-exito">Media Controls</h4>
+                        <p><strong>Qué hace:</strong> Añade botones de reproducción (pausa, siguiente, carátula y título) directamente en la barra superior para música o videos.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-exito">Modern Clock</h4>
+                        <p><strong>Qué hace:</strong> Personaliza el formato, tipografía y estilo visual del reloj en la barra superior o escritorio.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-amarillo">Caffeine</h4>
+                        <p><strong>Qué hace:</strong> Añade un interruptor rápido para evitar que la pantalla se apague o el sistema entre en suspensión.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-amarillo">Clipboard Indicator</h4>
+                        <p><strong>Qué hace:</strong> Guarda un historial accesible en la barra superior con todo el texto que has copiado recientemente.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-morado">Run Cat</h4>
+                        <p><strong>Qué hace:</strong> Añade un gato animado en la barra superior cuya velocidad de carrera refleja el porcentaje de uso del CPU.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">Notas adicionales (Fondos y Widgets)</h4>
+                        <ul>
+                            <li><strong>Slideshow directory not set / Freen:</strong> Aviso típico de extensiones de cambio automático de fondo de pantalla (como <em>Wallpaper Slideshow</em> o <em>Freen</em>) cuando aún no se ha elegido la carpeta con imágenes en su configuración.</li>
+                            <li><strong>Gnomelets / Dropboat:</strong> Referencias a mini-widgets de escritorio y lanzadores rápidos/flotantes.</li>
+                        </ul>
+                    </div>
+                </details>
+
+                <details class="acordeon-tutorial">
+                    <summary class="acordeon-header">
+                        <i class="fas fa-leaf"></i> 3. LINUX MINT (ENTORNO CINNAMON)
+                    </summary>
+                    <div class="tutorial-pasos warning">
+                        <h4 class="color-exito">Paneles Transparentes (Transparent Panels)</h4>
+                        <p><strong>Qué hace:</strong> Extensión oficial de Cinnamon que vuelve completamente transparente o semitransparente la barra de tareas cuando no hay ventanas maximizadas.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">Ventanas Transparentes (Transparent Windows / Opacidad)</h4>
+                        <p><strong>Qué hace:</strong> Extensión o ajuste de Cinnamon para aplicar transparencia configurable a las ventanas activas o inactivas.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-morado">Desenfoque de Cinnamon (Blur Cinnamon)</h4>
+                        <p><strong>Qué hace:</strong> Extensión de Cinnamon que añade efecto cristal esmerilado (blur) a los paneles, menús y vista general de ventanas en Linux Mint.</p>
+                    </div>
+                </details>
+
+                <details class="acordeon-tutorial">
+                    <summary class="acordeon-header">
+                        <i class="fas fa-desktop"></i> 4. APLICACIONES ESENCIALES COMPLEMENTARIAS
+                    </summary>
+                    <div class="tutorial-pasos warning">
+                        <h4 class="color-morado">Amberol</h4>
+                        <p><strong>Qué hace:</strong> Reproductor de música local minimalista para Linux con interfaz adaptativa que cambia de color según la portada del álbum.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-exito">ONLYOFFICE Desktop Editors</h4>
+                        <p><strong>Qué hace:</strong> Suite ofimática gratuita con alta compatibilidad nativa para documentos DOCX, hojas XLSX, presentaciones PPTX y PDF.</p>
+
+                        <div class="separador-grad separador-secondary"></div>
+
+                        <h4 class="color-info">Visual Studio Code (VS Code)</h4>
+                        <p><strong>Qué hace:</strong> Editor de código ligero y extensible para programación, edición de scripts y proyectos web.</p>
+                    </div>
+                </details>
+            </div>
+        `,
+        links: [
+            { texto: "GNOME Shell Extensions (Catálogo oficial)", url: "https://extensions.gnome.org/" },
+            { texto: "Cinnamon Spices — Extensiones de Linux Mint", url: "https://cinnamon-spices.linuxmint.com/extensions/" }
+        ],
+        pasos: []
+    },
 ];
